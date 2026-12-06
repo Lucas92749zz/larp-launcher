@@ -12,7 +12,7 @@ if (-not (Test-Path $Source)) { throw "source introuvable : $Source" }
 
 $man = Join-Path $repo 'manifest.txt'
 $txt = Get-Content $man -Raw
-if ($txt -notmatch '(?m)^version\s*=\s*(\d+)$') { throw 'pas de ligne version dans manifest.txt' }
+if ($txt -notmatch '(?m)^version\s*=\s*(\d+)\r?$') { throw 'pas de ligne version dans manifest.txt' }
 $ancienne = [int]$Matches[1]
 $nouvelle = $ancienne + 1
 
@@ -33,7 +33,7 @@ foreach ($f in $fichiers) {
 
 if ($changes.Count -eq 0) { Write-Host 'aucun script modifie : rien a publier.' -ForegroundColor Yellow; return }
 
-$txt = $txt -replace '(?m)^version\s*=\s*\d+$', "version = $nouvelle"
+$txt = $txt -replace '(?m)^version\s*=\s*\d+\r?$', "version = $nouvelle"
 Set-Content $man $txt -Encoding ascii -NoNewline
 
 Write-Host "v$ancienne -> v$nouvelle" -ForegroundColor Cyan
