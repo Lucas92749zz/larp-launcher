@@ -1,0 +1,10 @@
+# Manifeste des scripts du lanceur Larp.
+# Augmenter version a chaque publication : les installs en dessous se mettent a jour.
+version = 1
+JOUER.cmd
+MAJ.cmd
+install.ps1
+update.ps1
+LISEZ-MOI.txt
+bin/settings-default.ini
+bin/controls-azerty.ini

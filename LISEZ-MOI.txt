@@ -1,0 +1,201 @@
+﻿LARP - couche de compatibilite pour faire tourner un titre Xbox Series sur Windows
+==================================================================================
+
+CE PAQUET NE CONTIENT AUCUN FICHIER DU JEU.
+Il te faut ta propre copie, deja decompressee, c'est-a-dire un dossier qui
+contient game_scarlett_master.exe, les archives .rpf et le sous-dossier
+data\ttdb\graphics\.
+
+
+INSTALLATION
+------------
+
+Il n'y a qu'un seul fichier a lancer, et c'est le meme a chaque fois.
+
+1. Decompresse le zip AVANT TOUT : clic droit sur Larp-Partage.zip,
+   "Extraire tout...", et choisis un dossier normal. Exemple : C:\Larp
+   Evite le dossier du jeu, OneDrive, le Bureau et Program Files.
+
+   Ne lance rien depuis la fenetre du zip : Windows n'en sort alors qu'une
+   partie des fichiers, dans un dossier temporaire qui sera efface.
+
+2. Double-clique JOUER.cmd. C'est tout.
+
+   La premiere fois seulement, il te demande deux choses :
+   - les droits administrateur (Windows affiche la fenetre bleue : accepte).
+     C'est pour le correctif du shader heap NVIDIA, sans lui le jeu plante
+     juste apres l'ecran de chargement (exit -2005270523).
+   - le dossier du jeu : choisis celui qui contient game_scarlett_master.exe.
+     Tu peux aussi choisir le dossier parent (celui de la release), il descend
+     le chercher tout seul. Si le jeu est encore en .rar ou .iso, extrais-le
+     d'abord.
+
+   Puis il fait tout le reste sans rien demander :
+   - verification du dump (archives .rpf, taille de ttdb_graphics.ttpf)
+   - detection de ta carte graphique et de sa memoire
+   - choix du mode console (series-s ou series-x) et du budget de streaming
+   - generation des lanceurs
+   - larp.exe force sur ta carte dediee (indispensable sur PC portable)
+   - correctif du shader heap NVIDIA (1024 ou 2048 MiB selon ta VRAM)
+   - DLSS active s'il trouve un nvngx_dlss.dll deja installe par un autre jeu
+   - reglages d'image de depart : resolution de ton ecran plafonnee a 1440p,
+     DLSS en mode qualite
+   - touches ZQSD si ton clavier est AZERTY (detecte tout seul)
+   - et il lance le jeu.
+
+   Les fois suivantes, JOUER.cmd lance directement le jeu, sans rien demander
+   et sans droits administrateur. Si tu deplaces le dossier du jeu, il s'en
+   apercoit tout seul et te redemande le chemin.
+
+
+LE PREMIER LANCEMENT EST LONG, C'EST NORMAL
+-------------------------------------------
+
+L'ecran reste NOIR pendant 10 a 20 minutes : la couche compile les ~90 000
+pipelines graphiques du jeu. Pendant ce temps le clavier, la souris et la
+manette sont volontairement bloques.
+
+NE FERME PAS LA FENETRE. Ce n'est pas un plantage.
+
+Les lancements suivants prennent moins d'une minute, les pipelines sont gardes
+dans le dossier cache\.
+
+
+FICHIERS
+--------
+
+JOUER.cmd            LE SEUL FICHIER A LANCER : installe si besoin, puis joue
+update.ps1           verifie les mises a jour, appele par JOUER.cmd
+MAJ.cmd              forcer une mise a jour tout de suite
+downloads\           paquets deja telecharges, pour ne pas les reprendre
+scripts-url.txt      ou chercher les mises a jour des scripts (supprimable)
+play.cmd             le lanceur adapte a ta machine, appele par JOUER.cmd
+controls.ini         tes touches (cree en ZQSD si ton clavier est AZERTY)
+INSTALLER.cmd        refaire l'installation seule, sans lancer le jeu
+series-s.cmd         mode Xbox Series S (moins de memoire video)
+series-x.cmd         mode Xbox Series X (16 Go de VRAM ou plus)
+diag-series-s.cmd    identique a series-s mais ecrit tout dans logs\play.log
+game-dir.txt         le chemin de ton jeu
+bin\                 larp.exe, shaders de remplacement, runtime D3D12, DLSS
+cache\               pipelines compiles (supprimable, sera refait)
+data\                TES SAUVEGARDES et tes reglages - ne supprime pas
+logs\                journaux
+
+
+REGLAGES
+--------
+
+Touche F10 en jeu : resolution, upscaler (DLSS), luminosite, frame generation.
+Les changements sont ecrits dans data\7952987A\settings.ini.
+
+Souris et clavier : clic gauche dans la fenetre une fois la compilation finie.
+Manette : branche-la avant de lancer, et ferme Steam et DS4Windows qui la
+captent sinon. Les manettes DualSense ne sont pas gerees dans ce paquet
+(SDL3.dll absent) ; les manettes Xbox / XInput fonctionnent.
+
+
+MISES A JOUR AUTOMATIQUES
+-------------------------
+
+A chaque lancement (une fois par jour au plus), JOUER.cmd verifie deux choses.
+
+1. LE MOTEUR, depuis la page officielle du projet :
+   https://github.com/gamingwithhomie/larp/releases
+
+   S'il existe une version plus recente, il TE DEMANDE avant d'installer, avec
+   15 secondes pour repondre, et ne fait rien si tu ne reponds pas. C'est
+   voulu : changer de moteur rend les pipelines deja compiles inutilisables,
+   donc la partie suivante repart sur un ecran noir de plusieurs dizaines de
+   minutes. Tu choisis quand.
+
+   Si tu acceptes : le paquet (environ 15 Mo) est telecharge dans downloads\,
+   son empreinte SHA-256 est verifiee contre celle publiee par GitHub, puis
+   bin\larp.exe et ses shaders sont remplaces. Le zip reste dans downloads\ :
+   si tu relances la mise a jour, il n'est pas retelecharge.
+
+   L'ancien moteur est garde dans bin\larp.exe.bak, renomme-le larp.exe pour
+   revenir en arriere.
+
+   Pour forcer une mise a jour quand tu veux : MAJ.cmd (ferme le jeu avant).
+
+2. LES SCRIPTS de ce paquet (JOUER.cmd, install.ps1, update.ps1, ce fichier),
+   depuis l'adresse ecrite dans scripts-url.txt.
+
+   Ca evite de devoir te renvoyer le zip complet a chaque correction. Les
+   fichiers recus attendent dans .scripts-new et sont installes au demarrage
+   suivant : on ne remplace pas un script pendant qu'il tourne. Tes
+   sauvegardes, tes reglages, tes touches et le moteur ne sont pas touches.
+
+   Si scripts-url.txt est absent ou que l'adresse ne repond pas, cette etape
+   ne fait rien et ne dit rien.
+
+   A savoir : qui controle cette adresse controle ce qui s'execute sur ta
+   machine au demarrage. Ne mets la que la tienne. Pour couper : supprime
+   scripts-url.txt.
+
+Si le reseau est coupe, le jeu se lance normalement : une mise a jour ne
+bloque jamais la partie.
+
+Pour tout desactiver : un fichier vide nomme no-update.txt a cote de JOUER.cmd.
+
+Carte AMD : les releases officielles de ce depot sont construites pour NVIDIA,
+la mise a jour du moteur ne s'applique donc pas.
+
+
+CLAVIER
+-------
+
+Si ton clavier est AZERTY, l'installeur ecrit un controls.ini en ZQSD :
+
+  avancer Z / reculer S / gauche Q / droite D
+  se mettre a couvert A       viser (secours) W       tirer (secours) X
+
+Le reste ne bouge pas : SHIFT courir, ESPACE sauter, CTRL s'accroupir,
+E interagir, F monter dans un vehicule, R recharger, TAB roue des armes.
+Tu peux editer controls.ini a la main, il n'est jamais ecrase.
+
+
+SI CA PLANTE
+------------
+
+1. Lance diag-series-s.cmd, laisse planter.
+2. Envoie logs\play.log et data\7952987A\crashes.log.
+
+Codes de sortie les plus courants :
+
+ -2005270523   shader heap NVIDIA trop petit. Supprime play.cmd puis relance
+               JOUER.cmd, et accepte les droits administrateur cette fois.
+ -1073740791   mauvaise carte graphique utilisee (WaterTarget). Windows >
+               Parametres > Systeme > Affichage > Graphismes, ajoute
+               bin\larp.exe et mets-le sur Hautes performances.
+ -2147483645   fichier manquant dans le dump, souvent
+               data\ttdb\graphics\ttdb_graphics.ttpf (34 411 776 octets).
+ -1073741819   sur Radeon RX 9000 : supprime tout le dossier cache\ et relance.
+
+Apres une mise a jour du pilote graphique : supprime le dossier cache\.
+Cela ne touche jamais aux sauvegardes, qui sont dans data\.
+
+
+SAUVEGARDES
+-----------
+
+Elles vivent dans data\7952987A\ (dossiers saves et storage). Pour reprendre
+une partie venant de Darner, VIctory ou FoxHound, copie LES DEUX dossiers
+saves et storage dans data\7952987A\, sans creer de niveau en plus.
+
+
+LICENCE
+-------
+
+larp.exe est du logiciel libre sous GPL-3.0-or-later. Le code source complet
+est disponible ici :
+  https://github.com/gamingwithhomie/larp
+Projet derive de VIctory (https://github.com/Marvisak/VIctory) et de Darner.
+
+bin\D3D12\ contient le runtime D3D12 Agility SDK de Microsoft, redistribuable
+(paquet nuget Microsoft.Direct3D.D3D12).
+
+bin\dlss\ n'est pas fourni dans ce paquet : l'installeur le prend sur ta propre
+machine s'il y est deja.
+
+Rien ici n'est affilie a l'editeur du jeu, ni approuve par lui.
