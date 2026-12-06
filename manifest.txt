@@ -1,6 +1,6 @@
 # Manifeste des scripts du lanceur Larp.
 # Augmenter version a chaque publication : les installs en dessous se mettent a jour.
-version = 2
+version = 3
 JOUER.cmd
 MAJ.cmd
 install.ps1
