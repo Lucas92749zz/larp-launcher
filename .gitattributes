@@ -1,3 +1,6 @@
 # Les fichiers sont servis tels quels par raw.githubusercontent :
 # aucune conversion de fins de ligne, les .cmd doivent rester en CRLF.
 * -text
+
+# jouer.exe est un binaire : jamais de diff, jamais de conversion.
+*.exe binary

@@ -19,7 +19,7 @@ Il n'y a qu'un seul fichier a lancer, et c'est le meme a chaque fois.
    Ne lance rien depuis la fenetre du zip : Windows n'en sort alors qu'une
    partie des fichiers, dans un dossier temporaire qui sera efface.
 
-2. Double-clique JOUER.cmd. C'est tout.
+2. Double-clique jouer.exe. C'est tout.
 
    La premiere fois seulement, il te demande deux choses :
    - les droits administrateur (Windows affiche la fenetre bleue : accepte).
@@ -43,7 +43,7 @@ Il n'y a qu'un seul fichier a lancer, et c'est le meme a chaque fois.
    - touches ZQSD si ton clavier est AZERTY (detecte tout seul)
    - et il lance le jeu.
 
-   Les fois suivantes, JOUER.cmd lance directement le jeu, sans rien demander
+   Les fois suivantes, jouer.exe lance directement le jeu, sans rien demander
    et sans droits administrateur. Si tu deplaces le dossier du jeu, il s'en
    apercoit tout seul et te redemande le chemin.
 
@@ -64,7 +64,8 @@ dans le dossier cache\.
 FICHIERS
 --------
 
-JOUER.cmd            LE SEUL FICHIER A LANCER : installe si besoin, puis joue
+jouer.exe            LE SEUL FICHIER A LANCER : installe si besoin, puis joue
+JOUER.cmd            le travail reel, appele par jouer.exe
 update.ps1           verifie les mises a jour, appele par JOUER.cmd
 MAJ.cmd              forcer une mise a jour tout de suite
 downloads\           paquets deja telecharges, pour ne pas les reprendre
@@ -97,7 +98,7 @@ captent sinon. Les manettes DualSense ne sont pas gerees dans ce paquet
 MISES A JOUR AUTOMATIQUES
 -------------------------
 
-A chaque lancement (une fois par jour au plus), JOUER.cmd verifie deux choses.
+A chaque lancement (une fois par jour au plus), jouer.exe verifie deux choses.
 
 1. LE MOTEUR, depuis la page officielle du projet :
    https://github.com/gamingwithhomie/larp/releases
@@ -136,7 +137,11 @@ A chaque lancement (une fois par jour au plus), JOUER.cmd verifie deux choses.
 Si le reseau est coupe, le jeu se lance normalement : une mise a jour ne
 bloque jamais la partie.
 
-Pour tout desactiver : un fichier vide nomme no-update.txt a cote de JOUER.cmd.
+Pour tout desactiver : un fichier vide nomme no-update.txt a cote de jouer.exe.
+
+jouer.exe lui-meme ne se met jamais a jour tout seul : Windows interdit de
+remplacer un programme pendant qu'il tourne. Il ne change quasiment jamais ;
+si besoin je te renverrai le zip.
 
 Carte AMD : les releases officielles de ce depot sont construites pour NVIDIA,
 la mise a jour du moteur ne s'applique donc pas.
@@ -148,10 +153,28 @@ CLAVIER
 Si ton clavier est AZERTY, l'installeur ecrit un controls.ini en ZQSD :
 
   avancer Z / reculer S / gauche Q / droite D
-  se mettre a couvert A       viser (secours) W       tirer (secours) X
 
-Le reste ne bouge pas : SHIFT courir, ESPACE sauter, CTRL s'accroupir,
-E interagir, F monter dans un vehicule, R recharger, TAB roue des armes.
+Pour le reste, attention : les noms des options dans controls.ini suivent les
+conventions de GTA V, et GTA 6 ne fait pas la meme chose avec. Chaque option
+envoie un bouton de manette, et c'est le bouton qui compte. Ce qui donne :
+
+  ESPACE        sauter
+  SHIFT         courir
+  CLIC GAUCHE   frapper, mettre des droites
+  T             frapper aussi, secours clavier
+  E             interagir
+  F             monter dans un vehicule
+  R             recharger
+  TAB           roue des armes
+  A             se mettre a couvert
+  W / X         viser / tirer, secours clavier de la souris
+
+Le clic gauche est cable en dur sur la gachette droite et ne se change pas :
+a mains nues, la gachette droite met des coups de poing.
+
+La touche qui ACCROUPIT n'a pas ete trouvee : ce n'est ni le bouton A, ni le
+bouton X, ni le clic du stick gauche. CTRL est libre si tu veux chercher.
+
 Tu peux editer controls.ini a la main, il n'est jamais ecrase.
 
 
@@ -164,7 +187,7 @@ SI CA PLANTE
 Codes de sortie les plus courants :
 
  -2005270523   shader heap NVIDIA trop petit. Supprime play.cmd puis relance
-               JOUER.cmd, et accepte les droits administrateur cette fois.
+               jouer.exe, et accepte les droits administrateur cette fois.
  -1073740791   mauvaise carte graphique utilisee (WaterTarget). Windows >
                Parametres > Systeme > Affichage > Graphismes, ajoute
                bin\larp.exe et mets-le sur Hautes performances.

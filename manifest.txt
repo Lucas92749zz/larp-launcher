@@ -1,6 +1,11 @@
 # Manifeste des scripts du lanceur Larp.
 # Augmenter version a chaque publication : les installs en dessous se mettent a jour.
-version = 3
+#
+# jouer.exe n est VOLONTAIREMENT pas dans cette liste : c est lui qui lance
+# toute la chaine, donc Windows le verrouille pendant qu il tourne et xcopy
+# ne peut pas le remplacer. Il ne contient aucune logique, seulement l appel
+# a JOUER.cmd, qui lui se met a jour normalement.
+version = 4
 JOUER.cmd
 MAJ.cmd
 install.ps1
