@@ -57,7 +57,7 @@ Write-Ok "larp.exe, $shaderCount shaders de remplacement, runtime D3D12 $((Get-I
 $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 
 if ($Root -match 'OneDrive') {
-    Write-Warn2 'ce dossier est dans OneDrive : la synchronisation va recopier en ligne le cache de pipelines (plusieurs Go) et peut bloquer des fichiers en pleine partie. Deplace tout le dossier Larp ailleurs, par exemple C:\Larp, puis relance JOUER.cmd.'
+    Write-Warn2 'ce dossier est dans OneDrive : la synchronisation va recopier en ligne le cache de pipelines (plusieurs Go) et peut bloquer des fichiers en pleine partie. Deplace tout le dossier Larp ailleurs, par exemple C:\Larp, puis relance jouer.exe.'
 }
 
 # ------------------------------------------------------ 2. dossier du jeu

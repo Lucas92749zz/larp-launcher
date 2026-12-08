@@ -64,7 +64,18 @@ dans le dossier cache\.
 FICHIERS
 --------
 
+Apres extraction tu ne vois que deux choses :
+
 jouer.exe            LE SEUL FICHIER A LANCER : installe si besoin, puis joue
+larp\                tout le reste ; tu n'as jamais besoin d'y entrer
+
+Tu peux deplacer jouer.exe ou tu veux (bureau, barre des taches) : au premier
+lancement il note ou se trouve le dossier larp\ et le retrouve ensuite tout
+seul. En revanche ne deplace pas le dossier larp\ lui-meme sans remettre
+jouer.exe a cote au moins une fois.
+
+Dans larp\ :
+
 JOUER.cmd            le travail reel, appele par jouer.exe
 update.ps1           verifie les mises a jour, appele par JOUER.cmd
 MAJ.cmd              forcer une mise a jour tout de suite

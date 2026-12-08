@@ -86,7 +86,7 @@ echo   A faire :
 echo     1. clic droit sur Larp-Partage.zip  -^>  "Extraire tout..."
 echo     2. choisis un dossier normal, par exemple  C:\Larp
 echo        (pas OneDrive, pas le Bureau, pas Program Files)
-echo     3. ouvre C:\Larp et lance JOUER.cmd depuis la
+echo     3. ouvre C:\Larp et lance jouer.exe depuis la
 echo.
 pause
 exit /b 1

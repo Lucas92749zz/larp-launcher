@@ -1,10 +1,11 @@
 #Requires -Version 5.1
 <#
     Publie les scripts du paquet vers ce depot.
-    Copie les fichiers listes dans manifest.txt depuis ..\Larp-Partage,
+    Copie les fichiers listes dans manifest.txt depuis ..\Larp-Partage\larp,
+    (les scripts vivent dans le sous-dossier larp\ ; seul jouer.exe est a la racine)
     augmente le numero de version, commit et pousse.
 #>
-param([string]$Source = (Join-Path (Split-Path $PSScriptRoot) 'Larp-Partage'), [string]$Message)
+param([string]$Source = (Join-Path (Split-Path $PSScriptRoot) 'Larp-Partage\larp'), [string]$Message)
 
 $ErrorActionPreference = 'Stop'
 $repo = $PSScriptRoot
