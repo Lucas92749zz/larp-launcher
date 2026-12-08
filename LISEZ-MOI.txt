@@ -134,6 +134,16 @@ A chaque lancement (une fois par jour au plus), jouer.exe verifie deux choses.
    machine au demarrage. Ne mets la que la tienne. Pour couper : supprime
    scripts-url.txt.
 
+3. TES TOUCHES, une seule fois.
+
+   Les premieres versions de ce paquet livraient un controls.ini dont les
+   touches etaient fausses pour GTA 6 : shift sautait au lieu de courir. La
+   mise a jour corrige ca toute seule, mais UNIQUEMENT si ton controls.ini
+   est reste identique au modele d'origine, octet pour octet.
+
+   Si tu as edite ne serait-ce qu'une ligne, il n'est pas touche. Et dans
+   tous les cas l'ancien est garde dans controls.ini.bak.
+
 Si le reseau est coupe, le jeu se lance normalement : une mise a jour ne
 bloque jamais la partie.
 

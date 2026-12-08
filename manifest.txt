@@ -5,7 +5,7 @@
 # toute la chaine, donc Windows le verrouille pendant qu il tourne et xcopy
 # ne peut pas le remplacer. Il ne contient aucune logique, seulement l appel
 # a JOUER.cmd, qui lui se met a jour normalement.
-version = 4
+version = 5
 JOUER.cmd
 MAJ.cmd
 install.ps1

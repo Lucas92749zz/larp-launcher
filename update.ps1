@@ -178,6 +178,37 @@ function Update-Scripts {
     }
 }
 
+# --------------------------------------------------- 3. les touches
+# Le paquet a longtemps livre un controls.ini dont les touches etaient
+# fausses pour GTA 6 (shift sautait au lieu de courir). install.ps1 ne
+# corrige rien : il ne tourne qu a la premiere installation, et il garde
+# tout controls.ini deja present pour ne pas ecraser des touches choisies
+# a la main.
+# Ici on ne remplace QUE le fichier encore identique, octet pour octet, a
+# un ancien modele livre par le paquet : personne ne l a donc jamais edite.
+# Un fichier personnalise ne correspond a aucune de ces empreintes et
+# n est pas touche.
+$MODELES_PERIMES = @(
+    '79BE053DCE8F90331F0FF633683E68FC1F55771111C990DE3759BA4741D639B8',  # v2
+    'DFF6ED27FE2D7B668AB5575B3A9D861DC5E49FA1BA172367298DA415FB2FD3B9'   # v1
+)
+
+function Update-Touches {
+    $ctrl   = Join-Path $Root 'controls.ini'
+    $modele = Join-Path $Root 'bin\controls-azerty.ini'
+    if (-not (Test-Path $ctrl) -or -not (Test-Path $modele)) { return }
+
+    $h = (Get-FileHash $ctrl -Algorithm SHA256).Hash
+    if ($h -eq (Get-FileHash $modele -Algorithm SHA256).Hash) { return }  # deja le bon
+    if ($MODELES_PERIMES -notcontains $h) { return }                      # edite a la main : on n y touche pas
+
+    Copy-Item $ctrl "$ctrl.bak" -Force -ErrorAction SilentlyContinue
+    Copy-Item $modele $ctrl -Force
+    Ok   'touches corrigees : ton controls.ini etait le modele d origine, jamais edite.'
+    Say  'dans GTA 6 : ESPACE saute, SHIFT court, CLIC GAUCHE frappe.'
+    Say  'ancien fichier garde dans controls.ini.bak'
+}
+
 # ------------------------------------------------------------- marche
 try {
     if ($env:LARP_NO_UPDATE -eq '1' -or (Test-Path (Join-Path $Root 'no-update.txt'))) { return }
@@ -196,6 +227,7 @@ try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
     try { Update-Scripts } catch { Warn "scripts : $($_.Exception.Message.Split([char]10)[0])" }
+    try { Update-Touches } catch { Warn "touches : $($_.Exception.Message.Split([char]10)[0])" }
 
     # les releases officielles sont construites pour NVIDIA
     $classKey = 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}'
