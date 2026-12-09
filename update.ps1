@@ -3,7 +3,7 @@
     Mises a jour automatiques, appelees par JOUER.cmd avant chaque partie.
 
     1. Le MOTEUR (bin\larp.exe + ses shaders) depuis les releases officielles
-       du projet : github.com/gamingwithhomie/larp
+       du projet : github.com/larpcity/larp
        Le zip telecharge est garde dans downloads\ : s il est deja la et que
        son empreinte est bonne, il n est pas retelecharge.
 
@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 if (-not $Root -or $Root -eq '') { $Root = $PSScriptRoot }
 $Root = (Resolve-Path $Root).Path.TrimEnd('\')
 
-$REPO    = 'gamingwithhomie/larp'
+$REPO    = 'larpcity/larp'
 $UA      = 'larp-launcher'
 $DELAI_H = 20
 
@@ -61,14 +61,40 @@ function Warn ($m) { Write-Host "   [!]    $m" -ForegroundColor Yellow }
 
 # ------------------------------------------------------- 1. le moteur
 function Update-Moteur {
-    $rel = Invoke-RestMethod "https://api.github.com/repos/$REPO/releases/latest" `
-                             -Headers @{ 'User-Agent' = $UA } -TimeoutSec 10
+    # On lit la liste des versions, pas seulement /releases/latest : cette
+    # adresse ignore les pre-versions, et le projet publie souvent en rc.
+    # Par defaut on ne prend que les versions stables ; un fichier canal.txt
+    # contenant "rc" fait aussi accepter les release candidates.
+    $canal = 'stable'
+    $canalFile = Join-Path $Root 'canal.txt'
+    if (Test-Path $canalFile) { $canal = (Get-Content $canalFile -Raw).Trim().ToLower() }
+
+    $releases = Invoke-RestMethod "https://api.github.com/repos/$REPO/releases?per_page=20" `
+                                  -Headers @{ 'User-Agent' = $UA } -TimeoutSec 15
+
+    # Les paquets sont nommes par carte graphique :
+    #   ...-windows-UPDATE.zip        NVIDIA   <- le notre
+    #   ...-windows-amd-UPDATE.zip    AMD
+    #   ...-windows-arc-UPDATE.zip    Intel Arc
+    #   ...-linux-UPDATE.zip          Linux
+    # Le motif doit donc finir par "-windows-UPDATE.zip" : poser un AMD ou un
+    # Arc sur une machine NVIDIA casserait l installation.
+    $motif = '*-windows-UPDATE.zip'
+    $rel = $releases |
+        Where-Object { -not $_.draft } |
+        Where-Object { $canal -eq 'rc' -or -not $_.prerelease } |
+        Where-Object { $_.assets | Where-Object { $_.name -like $motif } } |
+        Sort-Object { [datetime]$_.published_at } -Descending |
+        Select-Object -First 1
+
+    if (-not $rel) { Warn 'aucune version Windows publiee trouvee.'; return }
+
     $tag = [string]$rel.tag_name
     $installe = ''
     if (Test-Path $verFile) { $installe = (Get-Content $verFile -Raw).Trim() }
     if ($tag -eq $installe) { Ok "moteur deja a jour ($tag)"; return }
 
-    $asset = $rel.assets | Where-Object { $_.name -like '*windows-nvidia-UPDATE.zip' } | Select-Object -First 1
+    $asset = $rel.assets | Where-Object { $_.name -like $motif } | Select-Object -First 1
     if (-not $asset) { Warn "pas de paquet Windows dans $tag."; return }
 
     if (-not $Force) {
